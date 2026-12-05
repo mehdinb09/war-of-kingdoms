@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>WAR OF KINGDOMS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101014;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ padding:22px 12px;
+ text-align:center;
+ background:#19191f;
+ border-bottom:1px solid #80632c;
+}
+.logo{
+ color:#e8bd60;
+ font-size:25px;
+ font-weight:bold;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ padding:18px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+a{color:#d9b45c;text-decoration:none}
+button{
+ background:#d5a944;
+ color:#17120a;
+ border:0;
+ padding:13px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+button:hover{background:#f2d17e}
+.hero{
+ text-align:center;
+ padding:65px 15px 35px;
+}
+h1{color:#eac36b;font-size:30px}
+p{color:#aaa;line-height:2}
+.container{max-width:950px;margin:auto;padding:20px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:#1b1b22;
+ border:1px solid #514329;
+ border-radius:15px;
+ padding:24px;
+ text-align:center;
+ margin-bottom:15px;
+}
+.card h2{color:#e7bd64}
+.score{color:#eac36b;font-size:25px}
+section{padding:20px 0}
+footer{
+ text-align:center;
+ padding:35px;
+ color:#777;
+ border-top:1px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚔ WAR OF KINGDOMS ⚔</div>
+ <nav>
+  <a href="#games">بازی‌ها</a>
+  <a href="#rewards">جوایز</a>
+  <a href="#about">درباره ما</a>
+  <button onclick="changeLang()">EN / FA</button>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1 id="welcome">به سرزمین پادشاهان خوش آمدی</h1>
+ <p id="subtitle">
+ بازی کن، امتیاز جمع کن و در جدول پادشاهان بدرخش!
+ </p>
+ <button onclick="document.getElementById('games').scrollIntoView()">
+ شروع بازی
+ </button>
+</section>
+
+<div class="container">
+
+ <div class="cards">
+  <div class="card">
+   <h2>👑 امتیاز من</h2>
+   <div class="score" id="score">0</div>
+   <p>امتیاز آزمایشی شما</p>
+  </div>
+
+  <div class="card">
+   <h2>🏆 جایزه بزرگ</h2>
+   <div class="score">1000 ⭐</div>
+   <p>جایزه هدف مسابقه</p>
+  </div>
+ </div>
+
+ <section id="games">
+  <h1 style="text-align:center">⚔ میدان نبرد</h1>
+
+  <div class="cards">
+
+   <div class="card">
+    <h2>🎡 گردونه شانس</h2>
+    <p>شانس خودت رو امتحان کن!</p>
+    <button onclick="spin()">چرخاندن گردونه</button>
+    <p id="wheel">منتظر شانس تو هستیم!</p>
+   </div>
+
+   <div class="card">
+    <h2>✊ سنگ کاغذ قیچی</h2>
+    <p>حریف خودت رو شکست بده!</p>
+    <button onclick="play('سنگ')">✊ سنگ</button>
+    <button onclick="play('کاغذ')">✋ کاغذ</button>
+    <button onclick="play('قیچی')">✌ قیچی</button>
+    <p id="result">انتخاب کن!</p>
+   </div>
+
+  </div>
+ </section>
+
+ <section id="rewards">
+  <h1 style="text-align:center">🎁 جوایز</h1>
+  <div class="card">
+   <h2>جایزه ویژه پادشاهان</h2>
+   <div class="score">1000 Telegram Stars</div>
+   <p>شرایط و نحوه دریافت جایزه اعلام خواهد شد.</p>
+  </div>
+ </section>
+
+ <section id="about">
+  <h1 style="text-align:center">درباره ما</h1>
+  <p style="text-align:center">
+   WAR OF KINGDOMS سرزمینی برای بازی،
+   سرگرمی و رقابت است.
+  </p>
+ </section>
+
+</div>
+
+<footer>
+ ⚔ WAR OF KINGDOMS © 2026
+</footer>
+
+<script>
+let score=0;
+
+function update(){
+ document.getElementById('score').textContent=score;
+}
+
+function spin(){
+ const points=[5,10,15,20,0];
+ const prize=points[Math.floor(Math.random()*points.length)];
+
+ score+=prize;
+ update();
+
+ document.getElementById('wheel').textContent=
+ '🎉 جایزه شما: '+prize+' امتیاز';
+}
+
+function play(user){
+ const choices=['سنگ','کاغذ','قیچی'];
+ const bot=choices[Math.floor(Math.random()*3)];
+
+ let msg='مساوی شد!';
+
+ if(user!==bot){
+  if(
+   (user==='سنگ'&&bot==='قیچی')||
+   (user==='کاغذ'&&bot==='سنگ')||
+   (user==='قیچی'&&bot==='کاغذ')
+  ){
+   msg='🎉 برنده شدی! +10 امتیاز';
+   score+=10;
+  }else{
+   msg='این بار ربات برنده شد!';
+  }
+ }
+
+ update();
+
+ document.getElementById('result').textContent=
+ 'انتخاب تو: '+user+
+ ' | انتخاب حریف: '+bot+
+ ' | '+msg;
+}
+
+let english=false;
+
+function changeLang(){
+ english=!english;
+
+ document.documentElement.lang=english?'en':'fa';
+ document.documentElement.dir=english?'ltr':'rtl';
+
+ document.getElementById('welcome').textContent=
+ english?'Welcome to the Kingdoms':
+ 'به سرزمین پادشاهان خوش آمدی';
+
+ document.getElementById('subtitle').textContent=
+ english?'Play, collect points and become a king!':
+ 'بازی کن، امتیاز جمع کن و در جدول پادشاهان بدرخش!';
+}
+</script>
+
+</body>
+</html>
