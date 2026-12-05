@@ -3,228 +3,237 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
 <title>WAR OF KINGDOMS</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101014;
- color:white;
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- padding:22px 12px;
- text-align:center;
- background:#19191f;
- border-bottom:1px solid #80632c;
-}
-.logo{
- color:#e8bd60;
- font-size:25px;
- font-weight:bold;
-}
-nav{
- display:flex;
- justify-content:center;
- gap:18px;
- padding:18px;
- flex-wrap:wrap;
- align-items:center;
-}
-a{color:#d9b45c;text-decoration:none}
-button{
- background:#d5a944;
- color:#17120a;
- border:0;
- padding:13px 22px;
- border-radius:10px;
- font-weight:bold;
- cursor:pointer;
- margin:5px;
-}
-button:hover{background:#f2d17e}
-.hero{
- text-align:center;
- padding:65px 15px 35px;
-}
-h1{color:#eac36b;font-size:30px}
-p{color:#aaa;line-height:2}
-.container{max-width:950px;margin:auto;padding:20px}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
-}
-.card{
- background:#1b1b22;
- border:1px solid #514329;
- border-radius:15px;
- padding:24px;
- text-align:center;
- margin-bottom:15px;
-}
-.card h2{color:#e7bd64}
-.score{color:#eac36b;font-size:25px}
-section{padding:20px 0}
-footer{
- text-align:center;
- padding:35px;
- color:#777;
- border-top:1px solid #333;
+:root{--gold:#e8bd62;--bg:#090a0d;--panel:#15171c;--muted:#a6a7ad}
+body{margin:0;background:var(--bg);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{height:75px;background:#101116;border-bottom:1px solid #554323;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.brand{font-family:Cinzel,serif;color:var(--gold);font-size:20px;font-weight:800;letter-spacing:1px}
+.nav{display:flex;align-items:center;gap:25px;font-size:13px;color:#ddd}
+.nav a:hover{color:var(--gold)}
+.login{background:linear-gradient(135deg,#f1d38b,#b47b25);border:0;border-radius:9px;padding:10px 18px;font-weight:800;color:#17120a}
+.hero{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;position:relative;background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(5,6,9,.5),rgba(5,6,9,.88)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:760px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-family:Cinzel,serif;font-size:12px}
+.hero h1{font-family:Cinzel,serif;color:#f1d28c;font-size:clamp(35px,6vw,65px);margin:18px 0;text-shadow:0 4px 25px #000}
+.hero p{color:#ddd;line-height:2;font-size:16px}
+.gold-btn{background:linear-gradient(135deg,#f5d994,#b78332);color:#1b1409;border:0;border-radius:9px;padding:14px 28px;font-weight:800;margin:15px 5px}
+.outline-btn{background:#17191e;color:#eac66f;border:1px solid #99743a;border-radius:9px;padding:13px 25px}
+.container{width:min(1100px,92%);margin:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:-35px;position:relative;z-index:2}
+.stat,.panel{background:linear-gradient(145deg,#1b1d23,#101115);border:1px solid #453821;border-radius:15px;padding:22px;text-align:center}
+.stat small{color:var(--muted)}
+.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:8px}
+.section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{color:var(--gold);font-family:Cinzel,Vazirmatn,serif;font-size:28px}
+.section-title p{color:var(--muted);font-size:13px}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel h3{color:var(--gold);margin-top:0}
+.wheel-wrap{width:280px;height:280px;margin:25px auto;position:relative}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid #b98b42;box-shadow:0 0 0 5px #342617,0 0 35px #b88b3945;position:relative;overflow:hidden;background:conic-gradient(#bb872e 0deg 45deg,#28221a 45deg 90deg,#d4a84e 90deg 135deg,#27232b 135deg 180deg,#bb872e 180deg 225deg,#28221a 225deg 270deg,#d4a84e 270deg 315deg,#27232b 315deg 360deg);transition:transform 5s cubic-bezier(.12,.75,.12,1)}
+.wheel:after{content:"";position:absolute;inset:43%;background:#15110c;border:4px solid #f1ce7b;border-radius:50%;z-index:2}
+.wheel-label{position:absolute;left:50%;top:50%;width:45%;height:50%;transform-origin:0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-weight:800;font-size:16px;color:#fff;text-shadow:0 2px 4px #000}
+.pointer{position:absolute;z-index:3;top:-13px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid #fff;filter:drop-shadow(0 3px 4px #000)}
+.wheel-result{color:var(--gold);min-height:30px;font-weight:700}
+.wheel-button{width:80%;max-width:260px}
+.wheel-button:disabled{opacity:.5;cursor:wait}
+.game-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.choice{background:#262830;color:white;border:1px solid #5b492c;border-radius:12px;padding:15px 20px;font-size:25px}
+.choice:hover{border-color:var(--gold)}
+.result{min-height:45px;color:var(--gold);line-height:2}
+.leaderboard{width:100%;border-collapse:collapse;text-align:center}
+.leaderboard th{color:var(--gold);font-size:13px}
+.leaderboard td,.leaderboard th{padding:15px 8px;border-bottom:1px solid #333}
+.leaderboard td{font-size:13px}
+.rank{color:var(--gold);font-weight:bold}
+.prize{background:linear-gradient(135deg,#292015,#121317);border:1px solid #9b7332;border-radius:20px;text-align:center;padding:40px 15px}
+.prize h2{color:var(--gold);font-size:38px;margin:10px}
+.prize strong{font-size:30px;color:#fff}
+.prize p{color:#bbb;line-height:2}
+.prize img{width:100%;max-width:350px;height:160px;object-fit:cover;border-radius:12px;margin:10px auto}
+footer{padding:35px 15px;text-align:center;color:#777;border-top:1px solid #30291c;font-size:12px}
+@media(max-width:700px){
+ header{padding:0 4%;height:65px}
+ .brand{font-size:14px}
+ .nav{gap:10px;font-size:11px}
+ .nav a:nth-child(3){display:none}
+ .login{padding:8px 11px;font-size:11px}
+ .hero{min-height:430px}
+ .stats{gap:7px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:10px}
+ .game-grid{grid-template-columns:1fr}
+ .section{padding:45px 0}
+ .wheel-wrap{width:255px;height:255px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">⚔ WAR OF KINGDOMS ⚔</div>
- <nav>
+ <div class="brand">⚔ WAR OF KINGDOMS</div>
+ <nav class="nav">
   <a href="#games">بازی‌ها</a>
-  <a href="#rewards">جوایز</a>
-  <a href="#about">درباره ما</a>
-  <button onclick="changeLang()">EN / FA</button>
+  <a href="#ranking">رتبه‌بندی</a>
+  <a href="#prize">جایزه</a>
+  <button class="login" onclick="alert('بخش حساب کاربری در نسخه بعدی فعال می‌شود')">ورود / ثبت‌نام</button>
  </nav>
 </header>
 
 <section class="hero">
- <h1 id="welcome">به سرزمین پادشاهان خوش آمدی</h1>
- <p id="subtitle">
- بازی کن، امتیاز جمع کن و در جدول پادشاهان بدرخش!
- </p>
- <button onclick="document.getElementById('games').scrollIntoView()">
- شروع بازی
- </button>
+ <div class="hero-content">
+  <div class="eyebrow">THE BATTLE BEGINS</div>
+  <h1>WAR OF KINGDOMS</h1>
+  <p>به میدان پادشاهان خوش آمدی؛ بازی کن، ستاره جمع کن و برای رسیدن به تاج پادشاهی رقابت کن.</p>
+  <button class="gold-btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">ورود به میدان نبرد</button>
+  <button class="outline-btn" onclick="document.getElementById('ranking').scrollIntoView({behavior:'smooth'})">جدول پادشاهان</button>
+ </div>
 </section>
 
-<div class="container">
-
- <div class="cards">
-  <div class="card">
-   <h2>👑 امتیاز من</h2>
-   <div class="score" id="score">0</div>
-   <p>امتیاز آزمایشی شما</p>
-  </div>
-
-  <div class="card">
-   <h2>🏆 جایزه بزرگ</h2>
-   <div class="score">1000 ⭐</div>
-   <p>جایزه هدف مسابقه</p>
-  </div>
+<main class="container">
+ <div class="stats">
+  <div class="stat"><small>⭐ ستاره‌های من</small><strong id="score">0</strong></div>
+  <div class="stat"><small>🏆 جایزه نفر اول</small><strong>۵۰۰ هزار تومان</strong></div>
+  <div class="stat"><small>⚔ وضعیت مسابقه</small><strong>آزمایشی</strong></div>
  </div>
 
- <section id="games">
-  <h1 style="text-align:center">⚔ میدان نبرد</h1>
+ <section class="section" id="games">
+  <div class="section-title">
+   <h2>⚔ میدان بازی</h2>
+   <p>بازی کن و امتیاز آزمایشی به دست بیار</p>
+  </div>
 
-  <div class="cards">
-
-   <div class="card">
-    <h2>🎡 گردونه شانس</h2>
-    <p>شانس خودت رو امتحان کن!</p>
-    <button onclick="spin()">چرخاندن گردونه</button>
-    <p id="wheel">منتظر شانس تو هستیم!</p>
+  <div class="game-grid">
+   <div class="panel">
+    <h3>🎡 گردونه شانس</h3>
+    <p style="color:#aaa;font-size:13px">گردونه رو بچرخون و ستاره بگیر!</p>
+    <div class="wheel-wrap">
+     <div class="pointer"></div>
+     <div class="wheel" id="wheel">
+      <span class="wheel-label" style="transform:rotate(0deg)">۵ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(45deg)">۱۰ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(90deg)">۱۵ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(135deg)">۲۰ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(180deg)">۰ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(225deg)">۱۰ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(270deg)">۲۵ ⭐</span>
+      <span class="wheel-label" style="transform:rotate(315deg)">۵ ⭐</span>
+     </div>
+    </div>
+    <button class="gold-btn wheel-button" id="spinBtn" onclick="spin()">چرخاندن گردونه</button>
+    <div class="wheel-result" id="wheelResult">آماده‌ای؟ 👑</div>
    </div>
 
-   <div class="card">
-    <h2>✊ سنگ کاغذ قیچی</h2>
-    <p>حریف خودت رو شکست بده!</p>
-    <button onclick="play('سنگ')">✊ سنگ</button>
-    <button onclick="play('کاغذ')">✋ کاغذ</button>
-    <button onclick="play('قیچی')">✌ قیچی</button>
-    <p id="result">انتخاب کن!</p>
+   <div class="panel">
+    <h3>✊ سنگ کاغذ قیچی</h3>
+    <p style="color:#aaa;font-size:13px">با حریف بازی کن و برنده شو!</p>
+    <div style="font-size:55px;margin:35px 0">⚔️</div>
+    <div class="game-buttons">
+     <button class="choice" onclick="play('سنگ')">✊</button>
+     <button class="choice" onclick="play('کاغذ')">✋</button>
+     <button class="choice" onclick="play('قیچی')">✌️</button>
+    </div>
+    <div class="result" id="gameResult">انتخاب خودت رو انجام بده</div>
    </div>
-
   </div>
  </section>
 
- <section id="rewards">
-  <h1 style="text-align:center">🎁 جوایز</h1>
-  <div class="card">
-   <h2>جایزه ویژه پادشاهان</h2>
-   <div class="score">1000 Telegram Stars</div>
-   <p>شرایط و نحوه دریافت جایزه اعلام خواهد شد.</p>
+ <section class="section" id="ranking">
+  <div class="section-title">
+   <h2>👑 جدول پادشاهان</h2>
+   <p>نمونه نمایشی؛ رتبه‌بندی واقعی پس از اتصال سرور فعال می‌شود.</p>
+  </div>
+  <div class="panel">
+   <table class="leaderboard">
+    <thead><tr><th>رتبه</th><th>بازیکن</th><th>ستاره</th></tr></thead>
+    <tbody>
+     <tr><td class="rank">🥇</td><td>بازیکن نمونه ۱</td><td>۲۵۰۰ ⭐</td></tr>
+     <tr><td class="rank">🥈</td><td>بازیکن نمونه ۲</td><td>۱۸۰۰ ⭐</td></tr>
+     <tr><td class="rank">🥉</td><td>بازیکن نمونه ۳</td><td>۱۲۰۰ ⭐</td></tr>
+     <tr><td>۴</td><td>بازیکن نمونه ۴</td><td>۹۰۰ ⭐</td></tr>
+    </tbody>
+   </table>
   </div>
  </section>
 
- <section id="about">
-  <h1 style="text-align:center">درباره ما</h1>
-  <p style="text-align:center">
-   WAR OF KINGDOMS سرزمینی برای بازی،
-   سرگرمی و رقابت است.
-  </p>
+ <section class="section" id="prize">
+  <div class="prize">
+   <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="آسمان شب و کوهستان">
+   <h2>جایزه بزرگ پادشاهان</h2>
+   <strong>۵۰۰,۰۰۰ تومان</strong>
+   <p>برای نفر اول مسابقه، طبق قوانین رسمی و پس از تأیید امتیازها.</p>
+   <p style="font-size:11px">این جایزه فعلاً اعلام‌شده و پرداخت آن تا زمان تأمین و تأیید برگزارکننده تضمین‌شده نیست.</p>
+  </div>
  </section>
-
-</div>
+</main>
 
 <footer>
- ⚔ WAR OF KINGDOMS © 2026
+ <div class="brand">WAR OF KINGDOMS</div>
+ <p>© 2026 WAR OF KINGDOMS — All Rights Reserved</p>
 </footer>
 
 <script>
-let score=0;
+let score=Number(localStorage.getItem('wok_score')||0);
+let rotation=0;
+let spinning=false;
+const sectors=[5,10,15,20,0,10,25,5];
+const wheel=document.getElementById('wheel');
+const spinBtn=document.getElementById('spinBtn');
 
-function update(){
+function updateScore(){
  document.getElementById('score').textContent=score;
+ localStorage.setItem('wok_score',score);
 }
+updateScore();
 
 function spin(){
- const points=[5,10,15,20,0];
- const prize=points[Math.floor(Math.random()*points.length)];
-
- score+=prize;
- update();
-
- document.getElementById('wheel').textContent=
- '🎉 جایزه شما: '+prize+' امتیاز';
+ if(spinning)return;
+ spinning=true;
+ spinBtn.disabled=true;
+ document.getElementById('wheelResult').textContent='گردونه در حال چرخشه...';
+ const index=Math.floor(Math.random()*sectors.length);
+ const points=sectors[index];
+ const center=index*45+22.5;
+ const current=rotation%360;
+ const target=(360-center-current+360)%360;
+ rotation+=1800+target;
+ wheel.style.transform='rotate('+rotation+'deg)';
+ setTimeout(()=>{
+  score+=points;
+  updateScore();
+  document.getElementById('wheelResult').textContent=
+   points===0?'این بار جایزه‌ای نگرفتی!':('🎉 تبریک! '+points+' ستاره گرفتی');
+  spinning=false;
+  spinBtn.disabled=false;
+ },5100);
 }
 
 function play(user){
  const choices=['سنگ','کاغذ','قیچی'];
  const bot=choices[Math.floor(Math.random()*3)];
-
- let msg='مساوی شد!';
-
+ let message='مساوی شد!';
  if(user!==bot){
-  if(
-   (user==='سنگ'&&bot==='قیچی')||
-   (user==='کاغذ'&&bot==='سنگ')||
-   (user==='قیچی'&&bot==='کاغذ')
-  ){
-   msg='🎉 برنده شدی! +10 امتیاز';
+  if((user==='سنگ'&&bot==='قیچی')||
+     (user==='کاغذ'&&bot==='سنگ')||
+     (user==='قیچی'&&bot==='کاغذ')){
+   message='🎉 برنده شدی! ۱۰ ستاره';
    score+=10;
   }else{
-   msg='این بار ربات برنده شد!';
+   message='این بار حریف برنده شد!';
   }
  }
-
- update();
-
- document.getElementById('result').textContent=
- 'انتخاب تو: '+user+
- ' | انتخاب حریف: '+bot+
- ' | '+msg;
-}
-
-let english=false;
-
-function changeLang(){
- english=!english;
-
- document.documentElement.lang=english?'en':'fa';
- document.documentElement.dir=english?'ltr':'rtl';
-
- document.getElementById('welcome').textContent=
- english?'Welcome to the Kingdoms':
- 'به سرزمین پادشاهان خوش آمدی';
-
- document.getElementById('subtitle').textContent=
- english?'Play, collect points and become a king!':
- 'بازی کن، امتیاز جمع کن و در جدول پادشاهان بدرخش!';
+ updateScore();
+ document.getElementById('gameResult').textContent=
+ 'تو: '+user+' | حریف: '+bot+' | '+message;
 }
 </script>
-
 </body>
 </html>
