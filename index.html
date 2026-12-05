@@ -3,236 +3,202 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WAR OF KINGDOMS</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--gold:#e8bd62;--bg:#090a0d;--panel:#15171c;--muted:#a6a7ad}
-body{margin:0;background:var(--bg);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif}
-button{font-family:inherit;cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{height:75px;background:#101116;border-bottom:1px solid #554323;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
-.brand{font-family:Cinzel,serif;color:var(--gold);font-size:20px;font-weight:800;letter-spacing:1px}
-.nav{display:flex;align-items:center;gap:25px;font-size:13px;color:#ddd}
-.nav a:hover{color:var(--gold)}
-.login{background:linear-gradient(135deg,#f1d38b,#b47b25);border:0;border-radius:9px;padding:10px 18px;font-weight:800;color:#17120a}
-.hero{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;position:relative;background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(5,6,9,.5),rgba(5,6,9,.88)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:760px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-family:Cinzel,serif;font-size:12px}
-.hero h1{font-family:Cinzel,serif;color:#f1d28c;font-size:clamp(35px,6vw,65px);margin:18px 0;text-shadow:0 4px 25px #000}
-.hero p{color:#ddd;line-height:2;font-size:16px}
-.gold-btn{background:linear-gradient(135deg,#f5d994,#b78332);color:#1b1409;border:0;border-radius:9px;padding:14px 28px;font-weight:800;margin:15px 5px}
-.outline-btn{background:#17191e;color:#eac66f;border:1px solid #99743a;border-radius:9px;padding:13px 25px}
-.container{width:min(1100px,92%);margin:auto}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:-35px;position:relative;z-index:2}
-.stat,.panel{background:linear-gradient(145deg,#1b1d23,#101115);border:1px solid #453821;border-radius:15px;padding:22px;text-align:center}
-.stat small{color:var(--muted)}
-.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:8px}
-.section{padding:65px 0}
-.section-title{text-align:center;margin-bottom:32px}
-.section-title h2{color:var(--gold);font-family:Cinzel,Vazirmatn,serif;font-size:28px}
-.section-title p{color:var(--muted);font-size:13px}
-.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel h3{color:var(--gold);margin-top:0}
-.wheel-wrap{width:280px;height:280px;margin:25px auto;position:relative}
-.wheel{width:100%;height:100%;border-radius:50%;border:8px solid #b98b42;box-shadow:0 0 0 5px #342617,0 0 35px #b88b3945;position:relative;overflow:hidden;background:conic-gradient(#bb872e 0deg 45deg,#28221a 45deg 90deg,#d4a84e 90deg 135deg,#27232b 135deg 180deg,#bb872e 180deg 225deg,#28221a 225deg 270deg,#d4a84e 270deg 315deg,#27232b 315deg 360deg);transition:transform 5s cubic-bezier(.12,.75,.12,1)}
-.wheel:after{content:"";position:absolute;inset:43%;background:#15110c;border:4px solid #f1ce7b;border-radius:50%;z-index:2}
-.wheel-label{position:absolute;left:50%;top:50%;width:45%;height:50%;transform-origin:0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-weight:800;font-size:16px;color:#fff;text-shadow:0 2px 4px #000}
-.pointer{position:absolute;z-index:3;top:-13px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid #fff;filter:drop-shadow(0 3px 4px #000)}
-.wheel-result{color:var(--gold);min-height:30px;font-weight:700}
-.wheel-button{width:80%;max-width:260px}
-.wheel-button:disabled{opacity:.5;cursor:wait}
-.game-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
-.choice{background:#262830;color:white;border:1px solid #5b492c;border-radius:12px;padding:15px 20px;font-size:25px}
-.choice:hover{border-color:var(--gold)}
-.result{min-height:45px;color:var(--gold);line-height:2}
-.leaderboard{width:100%;border-collapse:collapse;text-align:center}
-.leaderboard th{color:var(--gold);font-size:13px}
-.leaderboard td,.leaderboard th{padding:15px 8px;border-bottom:1px solid #333}
-.leaderboard td{font-size:13px}
-.rank{color:var(--gold);font-weight:bold}
-.prize{background:linear-gradient(135deg,#292015,#121317);border:1px solid #9b7332;border-radius:20px;text-align:center;padding:40px 15px}
-.prize h2{color:var(--gold);font-size:38px;margin:10px}
-.prize strong{font-size:30px;color:#fff}
-.prize p{color:#bbb;line-height:2}
-.prize img{width:100%;max-width:350px;height:160px;object-fit:cover;border-radius:12px;margin:10px auto}
-footer{padding:35px 15px;text-align:center;color:#777;border-top:1px solid #30291c;font-size:12px}
-@media(max-width:700px){
- header{padding:0 4%;height:65px}
- .brand{font-size:14px}
- .nav{gap:10px;font-size:11px}
- .nav a:nth-child(3){display:none}
- .login{padding:8px 11px;font-size:11px}
- .hero{min-height:430px}
- .stats{gap:7px}
- .stat{padding:13px 5px}
- .stat strong{font-size:19px}
- .stat small{font-size:10px}
- .game-grid{grid-template-columns:1fr}
- .section{padding:45px 0}
- .wheel-wrap{width:255px;height:255px}
-}
+body{margin:0;background:#090807;color:#fff;font-family:Vazirmatn,sans-serif}
+header{background:#100d08;border-bottom:1px solid #bd8c29;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:900 23px Cinzel;color:#e9bd57;letter-spacing:1px}
+.balance{border:1px solid #b98b35;border-radius:30px;padding:9px 16px;color:#ffd66e}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#15110c}
+nav a{color:#e8c46e;text-decoration:none;padding:8px 13px;border-radius:10px;background:#241b0e;font-size:13px}
+.hero{text-align:center;padding:35px 15px 20px;background:radial-gradient(ellipse at center,#56340e 0%,#1a1109 45%,#090807 80%)}
+.hero h1{font:900 clamp(28px,6vw,48px) Cinzel;color:#f6cb65;text-shadow:0 0 25px #e6a32c;margin:8px}
+.hero p{color:#dfcda7}
+main{max-width:1100px;margin:auto;padding:15px}
+.panel{background:linear-gradient(145deg,#21180d,#100e0b);border:1px solid #806023;border-radius:18px;padding:19px;margin:17px 0;box-shadow:0 8px 28px #0008}
+h2{color:#f2c65d;margin-top:0;font-size:21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#1b160e;border:1px solid #60491e;border-radius:14px;padding:15px;text-align:center}
+.card strong{display:block;color:#ffcf61;font-size:23px;margin:5px}
+button{border:0;border-radius:11px;padding:11px 17px;background:linear-gradient(135deg,#ffe18a,#c58b22);color:#241605;font-family:inherit;font-weight:900;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wheel-area{display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap}
+.wheel-wrap{position:relative;width:min(78vw,340px);aspect-ratio:1}
+.wheel{width:100%;height:100%;border-radius:50%;border:9px solid #d5a33e;box-shadow:0 0 30px #c88d30, inset 0 0 15px #000;position:relative;background:conic-gradient(#4b176c 0 45deg,#c48a21 45deg 90deg,#201044 90deg 135deg,#a66a13 135deg 180deg,#4b176c 180deg 225deg,#c48a21 225deg 270deg,#201044 270deg 315deg,#a66a13 315deg 360deg);transition:transform 5s cubic-bezier(.12,.75,.12,1)}
+.wheel span{position:absolute;left:50%;top:50%;font-weight:900;color:#fff4ce;font-size:19px;text-shadow:0 2px 5px #000}
+.wheel span:nth-child(1){transform:translate(-50%,-50%) rotate(22deg) translateY(-112px)}
+.wheel span:nth-child(2){transform:translate(-50%,-50%) rotate(67deg) translateY(-112px)}
+.wheel span:nth-child(3){transform:translate(-50%,-50%) rotate(112deg) translateY(-112px)}
+.wheel span:nth-child(4){transform:translate(-50%,-50%) rotate(157deg) translateY(-112px)}
+.wheel span:nth-child(5){transform:translate(-50%,-50%) rotate(202deg) translateY(-112px)}
+.wheel span:nth-child(6){transform:translate(-50%,-50%) rotate(247deg) translateY(-112px)}
+.wheel span:nth-child(7){transform:translate(-50%,-50%) rotate(292deg) translateY(-112px)}
+.wheel span:nth-child(8){transform:translate(-50%,-50%) rotate(337deg) translateY(-112px)}
+.pointer{position:absolute;z-index:3;top:-17px;left:50%;transform:translateX(-50%);font-size:35px;color:#ffe18a;text-shadow:0 2px 8px #000}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;background:radial-gradient(#ffe49a,#9b6416);border:4px solid #fff0bd;display:grid;place-items:center;color:#3b2105;font-size:26px;z-index:2}
+.lion{font-size:90px;filter:drop-shadow(0 0 16px #e9a52b);animation:lionIdle 2s infinite alternate}
+@keyframes lionIdle{to{transform:translateY(-8px)}}
+.lion.hit{animation:lionHit .7s ease}
+@keyframes lionHit{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-25deg) translateX(18px) scale(1.15)}70%{transform:rotate(15deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
+.result{font-size:23px;color:#ffd76b;font-weight:900;text-align:center;min-height:40px;margin:14px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #49371b;padding:12px 0}
+.task:last-child{border:0}
+.task small{color:#bba77e}
+.task b{color:#ffcf61;white-space:nowrap}
+footer{text-align:center;color:#907d58;padding:30px;font-size:12px}
+#celebration{display:none;position:fixed;inset:0;background:#080604eF;z-index:10;align-items:center;justify-content:center;text-align:center;padding:20px}
+#celebration.show{display:flex}
+.winbox{background:linear-gradient(145deg,#38230b,#100c08);border:2px solid #f1c45a;border-radius:24px;padding:35px 22px;max-width:440px;width:100%;box-shadow:0 0 50px #e3a32b77;animation:pop .5s}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.winbox h2{font-size:30px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.conf{position:absolute;top:-20px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:.2}}
+@media(max-width:500px){.logo{font-size:17px}.wheel-wrap{width:280px}.wheel span{font-size:16px}.wheel span:nth-child(n){transform-origin:center}.wheel span:nth-child(1){transform:translate(-50%,-50%) rotate(22deg) translateY(-91px)}.wheel span:nth-child(2){transform:translate(-50%,-50%) rotate(67deg) translateY(-91px)}.wheel span:nth-child(3){transform:translate(-50%,-50%) rotate(112deg) translateY(-91px)}.wheel span:nth-child(4){transform:translate(-50%,-50%) rotate(157deg) translateY(-91px)}.wheel span:nth-child(5){transform:translate(-50%,-50%) rotate(202deg) translateY(-91px)}.wheel span:nth-child(6){transform:translate(-50%,-50%) rotate(247deg) translateY(-91px)}.wheel span:nth-child(7){transform:translate(-50%,-50%) rotate(292deg) translateY(-91px)}.wheel span:nth-child(8){transform:translate(-50%,-50%) rotate(337deg) translateY(-91px)}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="brand">⚔ WAR OF KINGDOMS</div>
- <nav class="nav">
-  <a href="#games">بازی‌ها</a>
-  <a href="#ranking">رتبه‌بندی</a>
-  <a href="#prize">جایزه</a>
-  <button class="login" onclick="alert('بخش حساب کاربری در نسخه بعدی فعال می‌شود')">ورود / ثبت‌نام</button>
- </nav>
+<div class="logo">WAR OF KINGDOMS</div>
+<div class="balance">⭐ موجودی: <b id="balance">0</b></div>
 </header>
-
-<section class="hero">
- <div class="hero-content">
-  <div class="eyebrow">THE BATTLE BEGINS</div>
-  <h1>WAR OF KINGDOMS</h1>
-  <p>به میدان پادشاهان خوش آمدی؛ بازی کن، ستاره جمع کن و برای رسیدن به تاج پادشاهی رقابت کن.</p>
-  <button class="gold-btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">ورود به میدان نبرد</button>
-  <button class="outline-btn" onclick="document.getElementById('ranking').scrollIntoView({behavior:'smooth'})">جدول پادشاهان</button>
- </div>
+<nav>
+<a href="#home">خانه</a><a href="#wheel">گردونه شانس</a><a href="#missions">مأموریت‌ها</a><a href="#gifts">هدایا</a>
+</nav>
+<section class="hero" id="home">
+<div style="font-size:65px">👑</div>
+<h1>WAR OF KINGDOMS</h1>
+<p>پادشاهی خودت رو بساز؛ مأموریت انجام بده و استارز جمع کن!</p>
+</section>
+<main>
+<section class="panel" id="gifts">
+<h2>🎁 هدیه‌های پادشاهی</h2>
+<div class="cards">
+<div class="card">🎉 هدیه ورود<strong>100 ⭐</strong><small>یک‌بار برای هر مرورگر</small></div>
+<div class="card">👥 دعوت 3 عضو<strong>50 ⭐</strong><small>پس از تأیید اعضا</small></div>
+<div class="card">🔥 ورود روزانه<strong>20 ⭐</strong><small>هر روز</small></div>
+<div class="card">👑 تکمیل پروفایل<strong>30 ⭐</strong><small>یک‌بار</small></div>
+</div>
 </section>
 
-<main class="container">
- <div class="stats">
-  <div class="stat"><small>⭐ ستاره‌های من</small><strong id="score">0</strong></div>
-  <div class="stat"><small>🏆 جایزه نفر اول</small><strong>۵۰۰ هزار تومان</strong></div>
-  <div class="stat"><small>⚔ وضعیت مسابقه</small><strong>آزمایشی</strong></div>
- </div>
+<section class="panel" id="wheel">
+<h2 style="text-align:center">🎡 گردونه شانس سلطنتی</h2>
+<p style="text-align:center;color:#cbb990">شیر پادشاه با پنجه‌اش گردونه رو می‌چرخونه!</p>
+<div class="wheel-area">
+<div style="text-align:center">
+<div class="lion" id="lion">🦁</div>
+<div style="color:#eac66e">شیر نگهبان پادشاهی</div>
+</div>
+<div class="wheel-wrap">
+<div class="pointer">▼</div>
+<div class="wheel" id="wheel">
+<span>5 ⭐</span><span>10 ⭐</span><span>20 ⭐</span><span>50 ⭐</span>
+<span>5 ⭐</span><span>10 ⭐</span><span>20 ⭐</span><span>50 ⭐</span>
+</div>
+<div class="center">👑</div>
+</div>
+</div>
+<div class="result" id="result">آماده‌ای شانس خودت رو امتحان کنی؟</div>
+<div style="text-align:center"><button id="spinBtn" onclick="spin()">🦁 شیر، بچرخون!</button></div>
+<p style="text-align:center;color:#a99877;font-size:12px">هر روز یک چرخش رایگان؛ جوایز فقط استارز نمایشی و غیرقابل برداشت هستند.</p>
+</section>
 
- <section class="section" id="games">
-  <div class="section-title">
-   <h2>⚔ میدان بازی</h2>
-   <p>بازی کن و امتیاز آزمایشی به دست بیار</p>
-  </div>
-
-  <div class="game-grid">
-   <div class="panel">
-    <h3>🎡 گردونه شانس</h3>
-    <p style="color:#aaa;font-size:13px">گردونه رو بچرخون و ستاره بگیر!</p>
-    <div class="wheel-wrap">
-     <div class="pointer"></div>
-     <div class="wheel" id="wheel">
-      <span class="wheel-label" style="transform:rotate(0deg)">۵ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(45deg)">۱۰ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(90deg)">۱۵ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(135deg)">۲۰ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(180deg)">۰ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(225deg)">۱۰ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(270deg)">۲۵ ⭐</span>
-      <span class="wheel-label" style="transform:rotate(315deg)">۵ ⭐</span>
-     </div>
-    </div>
-    <button class="gold-btn wheel-button" id="spinBtn" onclick="spin()">چرخاندن گردونه</button>
-    <div class="wheel-result" id="wheelResult">آماده‌ای؟ 👑</div>
-   </div>
-
-   <div class="panel">
-    <h3>✊ سنگ کاغذ قیچی</h3>
-    <p style="color:#aaa;font-size:13px">با حریف بازی کن و برنده شو!</p>
-    <div style="font-size:55px;margin:35px 0">⚔️</div>
-    <div class="game-buttons">
-     <button class="choice" onclick="play('سنگ')">✊</button>
-     <button class="choice" onclick="play('کاغذ')">✋</button>
-     <button class="choice" onclick="play('قیچی')">✌️</button>
-    </div>
-    <div class="result" id="gameResult">انتخاب خودت رو انجام بده</div>
-   </div>
-  </div>
- </section>
-
- <section class="section" id="ranking">
-  <div class="section-title">
-   <h2>👑 جدول پادشاهان</h2>
-   <p>نمونه نمایشی؛ رتبه‌بندی واقعی پس از اتصال سرور فعال می‌شود.</p>
-  </div>
-  <div class="panel">
-   <table class="leaderboard">
-    <thead><tr><th>رتبه</th><th>بازیکن</th><th>ستاره</th></tr></thead>
-    <tbody>
-     <tr><td class="rank">🥇</td><td>بازیکن نمونه ۱</td><td>۲۵۰۰ ⭐</td></tr>
-     <tr><td class="rank">🥈</td><td>بازیکن نمونه ۲</td><td>۱۸۰۰ ⭐</td></tr>
-     <tr><td class="rank">🥉</td><td>بازیکن نمونه ۳</td><td>۱۲۰۰ ⭐</td></tr>
-     <tr><td>۴</td><td>بازیکن نمونه ۴</td><td>۹۰۰ ⭐</td></tr>
-    </tbody>
-   </table>
-  </div>
- </section>
-
- <section class="section" id="prize">
-  <div class="prize">
-   <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="آسمان شب و کوهستان">
-   <h2>جایزه بزرگ پادشاهان</h2>
-   <strong>۵۰۰,۰۰۰ تومان</strong>
-   <p>برای نفر اول مسابقه، طبق قوانین رسمی و پس از تأیید امتیازها.</p>
-   <p style="font-size:11px">این جایزه فعلاً اعلام‌شده و پرداخت آن تا زمان تأمین و تأیید برگزارکننده تضمین‌شده نیست.</p>
-  </div>
- </section>
+<section class="panel" id="missions">
+<h2>⚔️ مأموریت‌های پادشاهی</h2>
+<div class="task"><div>🔥 ورود روزانه<br><small>هر روز به پادشاهی سر بزن</small></div><b>20 ⭐</b></div>
+<div class="task"><div>👥 دعوت 3 عضو واقعی<br><small>پس از تأیید عضویت دوستان</small></div><b>50 ⭐</b></div>
+<div class="task"><div>👑 تکمیل پروفایل<br><small>اطلاعات حسابت رو کامل کن</small></div><b>30 ⭐</b></div>
+<div class="task"><div>🎮 انجام 3 بازی تمرینی<br><small>بازی دوستانه بدون شرط</small></div><b>25 ⭐</b></div>
+<div class="task"><div>🏆 برنده شدن در 5 بازی تمرینی<br><small>مهارتت رو ثابت کن</small></div><b>40 ⭐</b></div>
+<div class="task"><div>🎯 انجام 5 مأموریت روزانه</div><b>50 ⭐</b></div>
+</section>
 </main>
+<footer>WAR OF KINGDOMS © 2026 | پادشاهی از تو آغاز می‌شود 👑</footer>
 
-<footer>
- <div class="brand">WAR OF KINGDOMS</div>
- <p>© 2026 WAR OF KINGDOMS — All Rights Reserved</p>
-</footer>
+<div id="celebration">
+<div class="winbox">
+<div style="font-size:65px">👑🦁</div>
+<h2>تبریک می‌گوییم!</h2>
+<p>شما برنده شدید!</p>
+<div id="winAmount" style="font-size:38px;color:#ffd56c;font-weight:900">+0 ⭐</div>
+<p>جایزه به موجودی نمایشی شما اضافه شد.</p>
+<button onclick="closeWin()">متشکرم، پادشاه! 👑</button>
+</div>
+</div>
+<div id="confetti"></div>
 
 <script>
-let score=Number(localStorage.getItem('wok_score')||0);
-let rotation=0;
+const $=id=>document.getElementById(id);
+let stars=Number(localStorage.getItem("wok_stars")||0);
 let spinning=false;
-const sectors=[5,10,15,20,0,10,25,5];
-const wheel=document.getElementById('wheel');
-const spinBtn=document.getElementById('spinBtn');
-
-function updateScore(){
- document.getElementById('score').textContent=score;
- localStorage.setItem('wok_score',score);
+function save(){
+ localStorage.setItem("wok_stars",stars);
+ $("balance").textContent=stars.toLocaleString("en-US");
 }
-updateScore();
+function today(){return new Date().toISOString().slice(0,10)}
+if(!localStorage.getItem("wok_welcome")){
+ stars+=100;
+ localStorage.setItem("wok_welcome","yes");
+}
+if(localStorage.getItem("wok_daily")!==today()){
+ stars+=20;
+ localStorage.setItem("wok_daily",today());
+}
+save();
 
 function spin(){
  if(spinning)return;
- spinning=true;
- spinBtn.disabled=true;
- document.getElementById('wheelResult').textContent='گردونه در حال چرخشه...';
- const index=Math.floor(Math.random()*sectors.length);
- const points=sectors[index];
- const center=index*45+22.5;
- const current=rotation%360;
- const target=(360-center-current+360)%360;
- rotation+=1800+target;
- wheel.style.transform='rotate('+rotation+'deg)';
- setTimeout(()=>{
-  score+=points;
-  updateScore();
-  document.getElementById('wheelResult').textContent=
-   points===0?'این بار جایزه‌ای نگرفتی!':('🎉 تبریک! '+points+' ستاره گرفتی');
-  spinning=false;
-  spinBtn.disabled=false;
- },5100);
-}
-
-function play(user){
- const choices=['سنگ','کاغذ','قیچی'];
- const bot=choices[Math.floor(Math.random()*3)];
- let message='مساوی شد!';
- if(user!==bot){
-  if((user==='سنگ'&&bot==='قیچی')||
-     (user==='کاغذ'&&bot==='سنگ')||
-     (user==='قیچی'&&bot==='کاغذ')){
-   message='🎉 برنده شدی! ۱۰ ستاره';
-   score+=10;
-  }else{
-   message='این بار حریف برنده شد!';
-  }
+ if(localStorage.getItem("wok_spin")===today()){
+  $("result").textContent="امروز چرخش رایگانت رو استفاده کردی؛ فردا برگرد!";
+  return;
  }
- updateScore();
- document.getElementById('gameResult').textContent=
- 'تو: '+user+' | حریف: '+bot+' | '+message;
+ spinning=true;
+ $("spinBtn").disabled=true;
+ $("result").textContent="شیر داره گردونه رو آماده می‌کنه...";
+ $("lion").classList.remove("hit");
+ void $("lion").offsetWidth;
+ $("lion").classList.add("hit");
+ setTimeout(()=>{
+  const prizes=[5,10,20,50,5,10,20,50];
+  const index=Math.floor(Math.random()*prizes.length);
+  const prize=prizes[index];
+  const wheel=$("wheel");
+  const extra=360*5+(index*45)+22.5;
+  wheel.style.transform=`rotate(${extra+Math.floor(Math.random()*20)}deg)`;
+  $("result").textContent="گردونه در حال چرخشه...";
+  setTimeout(()=>{
+   stars+=prize;
+   save();
+   localStorage.setItem("wok_spin",today());
+   $("result").textContent=`آفرین! ${prize} ⭐ برنده شدی!`;
+   $("winAmount").textContent=`+${prize} ⭐`;
+   $("celebration").classList.add("show");
+   confetti();
+   spinning=false;
+   $("spinBtn").disabled=false;
+  },5100);
+ },650);
+}
+function confetti(){
+ const area=$("confetti");
+ area.innerHTML="";
+ for(let i=0;i<110;i++){
+  const p=document.createElement("i");
+  p.className="conf";
+  p.style.left=Math.random()*100+"%";
+  p.style.background=["#ffd45d","#fff","#a855f7","#f97316","#39d98a"][i%5];
+  p.style.animationDuration=(2+Math.random()*3)+"s";
+  p.style.animationDelay=(Math.random()*1.5)+"s";
+  area.appendChild(p);
+ }
+ setTimeout(()=>area.innerHTML="",6000);
+}
+function closeWin(){
+ $("celebration").classList.remove("show");
+ $("confetti").innerHTML="";
 }
 </script>
 </body>
